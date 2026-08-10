@@ -1,0 +1,23 @@
+[project]
+name = "app"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.uv]
+link-mode = "copy"
+
+[dependency-groups]
+cpp = [
+    "gcovr>=8.6",
+]
+dev = [
+    "mypy>=2.1.0",
+    "ruff>=0.15.13",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

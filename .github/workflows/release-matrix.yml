@@ -1,0 +1,192 @@
+name: Release Matrix
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  linux:
+    name: ${{matrix.config.os_name}}-${{matrix.config.arch_name}} (${{matrix.config.cxx}})
+    runs-on: ${{matrix.config.os}}
+
+    permissions:
+      contents: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - arch_name: x64
+            os_name: Linux
+            os: ubuntu-26.04
+            cpp-version: g++-15
+            cc: gcc-15
+            cxx: g++-15
+
+          - arch_name: arm64
+            os_name: Linux
+            os: ubuntu-26.04-arm
+            cpp-version: g++-15
+            cc: gcc-15
+            cxx: g++-15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Packages
+        run: |
+          sudo apt update && sudo apt install \
+            ${{matrix.config.cpp-version}} \
+            cmake \
+            ninja-build \
+            file
+
+      - name: Generate CMake
+        run: |
+          mkdir build && cd build
+          cmake \
+            -G "Ninja" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DENABLE_DIST=ON \
+            -DCPACK_PACKAGE_VERSION=${{github.ref_name}} \
+            -DCPACK_OS=${{matrix.config.os_name}} \
+            -DCPACK_ARCH=${{matrix.config.arch_name}} \
+            -DCMAKE_C_COMPILER=${{matrix.config.cc}} \
+            -DCMAKE_CXX_COMPILER=${{matrix.config.cxx}} \
+            ..
+
+      - name: Build Project
+        run: |
+          cd build && ninja
+
+      - name: Generate Binary
+        run: |
+          cd build && cpack
+
+      - name: Upload Files to Release
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+        run: |
+          gh release upload ${{github.event.release.tag_name}} \
+            ${{github.workspace}}/build/bin/*.tar.gz \
+            ${{github.workspace}}/build/bin/*.deb \
+            --clobber
+
+  macos:
+    name: ${{matrix.config.os_name}}-${{matrix.config.arch_name}}
+    runs-on: ${{matrix.config.os}}
+
+    permissions:
+      contents: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - arch_name: Intel
+            os_name: macOS
+            os: macos-15-intel
+
+          - arch_name: arm64
+            os_name: macOS
+            os: macos-15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Packages
+        run: |
+          brew install \
+            cmake \
+            ninja
+
+      - name: Generate CMake
+        run: |
+          mkdir build && cd build
+          cmake \
+            -G "Ninja" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DENABLE_DIST=ON \
+            -DCPACK_PACKAGE_VERSION=${{github.ref_name}} \
+            -DCPACK_OS=${{matrix.config.os_name}} \
+            -DCPACK_ARCH=${{matrix.config.arch_name}} \
+            ..
+
+      - name: Build Project
+        run: |
+          cd build && ninja
+
+      - name: Generate Binary
+        run: |
+          cd build && cpack
+
+      - name: Upload Files to Release
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+        run: |
+          gh release upload ${{github.event.release.tag_name}} \
+            ${{github.workspace}}/build/bin/*.dmg \
+            --clobber
+
+  windows:
+    name: ${{matrix.config.os_name}}-${{matrix.config.arch_name}}
+    runs-on: ${{matrix.config.os}}
+
+    permissions:
+      contents: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - arch_name: x64
+            os_name: Windows
+            os: windows-2025
+
+          - arch_name: arm64
+            os_name: Windows
+            os: windows-11-arm
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Packages
+        run: |
+          choco install `
+            cmake `
+            ninja `
+            nsis `
+            -y
+
+      - name: Configure MSBuild
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{matrix.config.arch_name}}
+
+      - name: Generate CMake
+        run: |
+          mkdir build && cd build
+          cmake `
+            -G "Ninja" `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DENABLE_DIST=ON `
+            -DCPACK_PACKAGE_VERSION="${{github.ref_name}}" `
+            -DCPACK_OS=${{matrix.config.os_name}} `
+            -DCPACK_ARCH=${{matrix.config.arch_name}} `
+            ..
+
+      - name: Build Project
+        run: |
+          cd build && ninja
+
+      - name: Generate Binary
+        run: |
+          cd build && cpack
+
+      - name: Upload Files to Release
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+        run: |
+          gh release upload ${{github.event.release.tag_name}} `
+            ${{github.workspace}}/build/bin/*.exe `
+            --clobber

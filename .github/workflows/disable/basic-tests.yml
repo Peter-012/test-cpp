@@ -1,0 +1,53 @@
+name: Basic Unit Tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master, main, dev]
+    types: [opened, synchronize, reopened]
+
+jobs:
+  linux:
+    name: (${{matrix.build-type}}) ${{matrix.config.os_name}}-${{matrix.config.arch_name}} (${{matrix.config.cxx}})
+    runs-on: ${{matrix.config.os}}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        build-type: [Debug]
+        config:
+          - arch_name: x64
+            os_name: Linux
+            os: ubuntu-26.04
+            cpp-version: g++-15
+            cc: gcc-15
+            cxx: g++-15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Packages
+        run: |
+          sudo apt update && sudo apt install \
+            ${{matrix.config.cpp-version}} \
+            cmake \
+            ninja-build
+
+      - name: Generate CMake
+        run: |
+          mkdir build && cd build
+          cmake \
+            -G "Ninja" \
+            -DCMAKE_BUILD_TYPE=${{matrix.build-type}} \
+            -DENABLE_TESTS=ON \
+            -DCMAKE_C_COMPILER=${{matrix.config.cc}} \
+            -DCMAKE_CXX_COMPILER=${{matrix.config.cxx}} \
+            ..
+
+      - name: Build Project
+        run: |
+          cd build && ninja
+
+      - name: Run Tests
+        run: |
+          cd build/tests && ./main-test

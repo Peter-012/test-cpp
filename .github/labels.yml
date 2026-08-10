@@ -1,0 +1,51 @@
+- name: "community: help-wanted"
+  color: "#008672"
+  description: "Extra attention is needed"
+
+- name: "community: question"
+  color: "#d876e3"
+  description: "Further information is requested"
+
+- name: "resolution: cannot-reproduce"
+  color: "#a8a035"
+  description: "We were unable to replicate the bug"
+
+- name: "resolution: duplicate"
+  color: "#cfd3d7"
+  description: "This issue or pull request already exists"
+
+- name: "resolution: invalid"
+  color: "#e4e669"
+  description: "Not a real bug or goes against project goals"
+
+- name: "resolution: wontfix"
+  color: "#ffffff"
+  description: "This will not be worked on"
+
+- name: "type: bug"
+  color: "#d73a4a"
+  description: "Something isn't working"
+
+- name: "type: chore"
+  color: "#c5c6ae"
+  description: "Miscellaneous commit that are not related to feat/fix/test"
+
+- name: "type: documentation"
+  color: "#0075ca"
+  description: "Improvements or additions to documentation"
+
+- name: "type: feature"
+  color: "#05e294"
+  description: "New feature or functionality"
+
+- name: "type: fix"
+  color: "#2c40ce"
+  description: "Fixes a bug"
+
+- name: "type: performance"
+  color: "#fa862e"
+  description: "Improve code efficiency"
+
+- name: "type: refactor"
+  color: "#371fea"
+  description: "Restructure the code without changing its behavior"

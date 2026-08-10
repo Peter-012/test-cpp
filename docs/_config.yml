@@ -1,0 +1,15 @@
+# Jekyll config file
+remote_theme: just-the-docs/just-the-docs
+color_scheme: styles
+
+nav_external_links:
+  - title: C++ Documentation
+    url: doxygen/html/index.html
+    hide_icon: false
+    
+# Navigation configuration
+nav_sort: case_insensitive
+
+# Search configuration
+search_enabled: true
+search_tokenizer: '[\s\-,]+'

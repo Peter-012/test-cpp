@@ -1,0 +1,81 @@
+name: Bug Report
+description: Report a bug or crash
+title: "[Bug]: "
+labels: ["type: bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to fill out this bug report!
+
+  - type: dropdown
+    attributes:
+      label: Version Info
+      description: What version are you running?
+      options:
+        - Latest Release
+        - Git
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Version Info (Other)
+      description: If "Git" or "Other" was selected above, what version are you using?
+    validations:
+      required: false
+
+  - type: dropdown
+    attributes:
+      label: Operating System Info
+      description: What OS are you running?
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Other OS
+      description: If "Other" was selected above, what OS are you using?
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Current Bug Behavior
+      description: Describe the bug you are currently experiencing.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Expected Behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Steps to Reproduce
+      description: What steps should we follow to see the bug?
+      placeholder: |
+        1. 
+        2. 
+        3. 
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Additional Notes
+      description: |
+        Anything else that can give more context about the issue.
+    validations:
+      required: false

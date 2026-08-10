@@ -1,0 +1,6 @@
+*.egg-info/
+.venv/
+build/
+lib/
+
+compile_commands.json

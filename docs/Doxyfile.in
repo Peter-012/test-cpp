@@ -1,0 +1,22 @@
+# Doxyfile 1.8.11
+
+# General
+PROJECT_NAME           = @PROJECT_NAME@
+PROJECT_NUMBER         = @PROJECT_VERSION@
+OUTPUT_DIRECTORY       = @PROJECT_BINARY_DIR@/doxygen
+INPUT                  = @PROJECT_SOURCE_DIR@/src @PROJECT_SOURCE_DIR@/include
+RECURSIVE              = YES
+OUTPUT_LANGUAGE        = English
+DOXYFILE_ENCODING      = UTF-8
+INPUT_ENCODING         = UTF-8
+
+# HTML
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+
+# DOT
+HAVE_DOT               = @DOXYGEN_HAVE_DOT@
+DOT_NUM_THREADS        = 0
+
+# LATEX
+GENERATE_LATEX         = NO

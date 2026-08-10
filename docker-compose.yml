@@ -1,0 +1,28 @@
+x-base-service: &base-config
+  environment:
+    - HOST_PROJECT_PATH=${PWD}
+  volumes:
+    - .:/app
+  security_opt:
+    - seccomp:unconfined
+  stdin_open: true
+  tty: true
+
+services:
+  prod:
+    <<: *base-config
+    image: ${PROD_IMAGE_NAME}
+    container_name: ${PROD_CONTAINER_NAME}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: prod
+
+  dev:
+    <<: *base-config
+    image: ${DEV_IMAGE_NAME}
+    container_name: ${DEV_CONTAINER_NAME}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dev

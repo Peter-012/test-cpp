@@ -1,0 +1,34 @@
+name: Feature Request
+description: Ideas for new features and functionality
+title: "[Feature]: "
+labels: ["type: feature"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to fill out this feature request!
+
+  - type: textarea
+    attributes:
+      label: Describe the Feature
+      description: |
+        What is the addition you are proposing?
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: How Does the Feature Add To This Repo?
+      description: |
+        Explain the problem this feature aims to solve or new things it allows.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Additional Notes
+      description: |
+        Anything else that can give more context about the issue.
+    validations:
+      required: false

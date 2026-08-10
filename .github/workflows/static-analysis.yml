@@ -1,0 +1,48 @@
+name: Static Analysis
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master, main, dev]
+    types: [opened, synchronize, reopened]
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-26.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - cpp-version: g++-15
+            cc: gcc-15
+            cxx: g++-15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Build Packages
+        run: |
+          sudo apt update && sudo apt install \
+            ${{matrix.config.cpp-version}} \
+            cmake \
+            ninja-build
+
+      - name: Generate CMake
+        run: |
+          mkdir build && cd build
+          cmake \
+            -G "Ninja" \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DENABLE_TESTS=ON \
+            -DCMAKE_C_COMPILER=${{matrix.config.cc}} \
+            -DCMAKE_CXX_COMPILER=${{matrix.config.cxx}} \
+            ..
+
+      - name: Build Project
+        run: |
+          cd build && ninja
+
+      - name: Run Static Analysis
+        run: |
+          ./ci/static-analysis.sh
